@@ -74,4 +74,10 @@ Each formula is checked against an exact, independent reference:
 Seeded simulations follow as a second check. They cover M/G/1 with lognormal service, base stock with an order
 pipeline, and availability with Weibull lives. `uv run pytest` runs everything in a few seconds.
 
+`scripts/naga_check.py` runs Naga models in cases its own `naga verify` does not cover: an M/M/5 station, and
+a Jackson network with feedback and a two-server station. It needs a Python with nagasim and takes about 90 s.
+On nagasim 0.23.0 (2026-12-14), all 11 metrics agreed over 20 replications of 20 000 time units:
+utilisation, Lq, Wq and W of the station, per-station utilisation, Lq and Wq, and the network's W. Every
+distance was within 0.42 half-widths.
+
 The references in `references/bib` were checked against Crossref but not read; each card says so.
