@@ -16,14 +16,14 @@ none of them.
 
 From a clone, editable, because `cards/` lives beside `src/`:
 
-```
+```sh
 git clone https://github.com/TheMattHub/analytic-models
 uv pip install -e analytic-models   # or: pip install -e analytic-models
 ```
 
 ## Use
 
-```
+```sh
 amod list                                  # every model: family, exact or approximation, status
 amod card mmc                              # the card: assumptions, when to use it, pitfalls, sources
 amod eval mmc lam=4 mu=1.5 c=3             # the means as JSON
@@ -65,6 +65,7 @@ Erlang A (abandonment), (s, S) and lost-sales inventory, shared repair crews.
 ## How it is tested
 
 Each formula is checked against an exact, independent reference:
+
 - M/M/c against the stationary law of its birth-death chain;
 - Jackson networks and closed networks against their numerically solved Markov chains;
 - mean-value analysis against Buzen's algorithm;
