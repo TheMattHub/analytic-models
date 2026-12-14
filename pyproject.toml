@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analytic-models"
+version = "0.0.1"
+description = "Closed-form queueing, network, inventory and reliability models, a scoping card per model, and a check of simulation results against them"
+requires-python = ">=3.12"
+authors = [{name = "Matteo Brunetti"}]
+# numpy and scipy only: Naga, verified-opt and the DynaPlex pilot all import this, so it imports none of them
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.scripts]
+amod = "analytic_models.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: over about 3 s (seeded simulations, the secondary check)"]
