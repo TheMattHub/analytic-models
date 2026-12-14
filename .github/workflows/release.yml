@@ -1,0 +1,42 @@
+name: release
+
+# Fires only when a GitHub release is published, and needs the PyPI trusted publisher for this repository
+# (pypi.org, project analytic-models, workflow release.yml, environment pypi). Until it is registered the
+# publish job fails and nothing is uploaded.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  # The tests on the tagged commit: a release is not published from a red commit.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e . pytest
+      - run: pytest -q
+
+  pypi:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install build
+      - run: python -m build
+      # The wheel must carry the cards, or `amod list` fails after a pip install.
+      - run: python -c "import zipfile, glob; n = [f for f in zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist() if '/cards/' in f]; assert len(n) >= 10, n"
+      # Pinned to a commit: this job can publish as the project, so a moved ref must not reach it.
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33  # v1.14.2

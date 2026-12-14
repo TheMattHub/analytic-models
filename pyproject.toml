@@ -1,24 +1,47 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "analytic-models"
 version = "0.0.1"
-description = "Closed-form queueing, network, inventory and reliability models, a scoping card per model, and a check of simulation results against them"
-requires-python = ">=3.12"
+description = "Closed-form queueing, network, inventory and reliability models, and a check of simulation results against them"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "Matteo Brunetti"}]
-# numpy and scipy only: Naga, verified-opt and the DynaPlex pilot all import this, so it imports none of them
+keywords = ["queueing", "Erlang C", "Jackson network", "mean value analysis", "inventory", "reliability",
+            "simulation validation", "operations research"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Manufacturing",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+# numpy and scipy only: simulators and optimisers import this package, so it imports none of them
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",
 ]
+
+[project.urls]
+Homepage = "https://github.com/TheMattHub/analytic-models"
+Issues = "https://github.com/TheMattHub/analytic-models/issues"
 
 [project.scripts]
 amod = "analytic_models.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+analytic_models = ["cards/*.md"]
 
 [dependency-groups]
 dev = ["pytest>=8"]

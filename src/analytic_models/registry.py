@@ -1,5 +1,6 @@
 """The model registry, read from the cards: each ``cards/<name>.md`` starts with a TOML block between ``+++``
-lines, so a model's scope and its prose live in one file (the layout of uncertainty-opt and metaheuristics).
+lines, so a model's scope and its prose live in one file. The cards ship inside the package, so a plain
+``pip install`` has them.
 
 The fields differ from those libraries: a closed form is judged by the assumptions it needs and whether it is
 exact under them, not by what an optimisation method gives. ``tests/test_cards.py`` enforces the vocabularies."""
@@ -10,8 +11,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-CARDS = ROOT / "cards"
+CARDS = Path(__file__).resolve().parent / "cards"
 
 FAMILIES = {"queue", "network", "inventory", "reliability", "check"}
 EXACTNESS = {"exact", "approximation", "statistical"}  # statistical: the check, a test on replications
@@ -53,6 +53,5 @@ def parse(path: Path) -> Card:
 
 def cards() -> dict[str, Card]:
     if not CARDS.is_dir():
-        # cards/ lives beside src/, so it ships with a clone, not a wheel (like uncertainty-opt)
-        raise FileNotFoundError(f"no cards at {CARDS}: install from a clone with `pip install -e <clone>`")
+        raise FileNotFoundError(f"no cards at {CARDS}: the installed package is incomplete; reinstall it")
     return {c.name: c for c in (parse(p) for p in sorted(CARDS.glob("*.md")))}

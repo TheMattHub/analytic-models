@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/TheMattHub/analytic-models/discussions
+    about: Ask how to apply a closed form, or propose a new one. Do not attach confidential models or data.

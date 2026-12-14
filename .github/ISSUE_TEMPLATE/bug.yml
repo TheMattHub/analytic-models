@@ -1,0 +1,20 @@
+name: Wrong result
+description: A closed form or the check gives a wrong number or verdict
+body:
+  - type: textarea
+    attributes:
+      label: The call
+      description: The function or `amod eval` command, with its inputs.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What it gave, and what it should give
+      description: The expected value and where it comes from (a textbook, a solved Markov chain, a simulation with its interval).
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version
+      description: Output of `python -c "import analytic_models; print(analytic_models.__version__)"`.
